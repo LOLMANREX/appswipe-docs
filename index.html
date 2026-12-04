@@ -10,6 +10,7 @@
 <body>
   <div id="app">Chargement...</div>
   <script>
+    const rawBase = 'https://raw.githubusercontent.com/LOLMANREX/appswipe-docs/main/';
     const origOpen = XMLHttpRequest.prototype.open;
     XMLHttpRequest.prototype.open = function(method, url) {
       if (typeof url === 'string' && (url.endsWith('.md') || url.includes('.md?'))) {
@@ -20,11 +21,26 @@
 
     window.$docsify = {
       name: 'AppSwipe Doc',
+      basePath: rawBase,
       homepage: 'Projet BAC/Fiche technique.md',
       loadSidebar: true,
       subMaxLevel: 2,
       auto2top: true
     };
+
+    let lastContent = '';
+    setInterval(async () => {
+      const hash = location.hash.replace(/^#\//, '').split('?')[0] || 'Projet BAC/Fiche technique.md';
+      const targetUrl = rawBase + encodeURI(decodeURIComponent(hash)) + '?t=' + Date.now();
+      const res = await fetch(targetUrl);
+      if (res.ok) {
+        const text = await res.text();
+        if (lastContent && text !== lastContent) {
+          window.dispatchEvent(new HashChangeEvent('hashchange'));
+        }
+        lastContent = text;
+      }
+    }, 10000);
   </script>
   <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
   <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
