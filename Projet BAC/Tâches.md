@@ -6,7 +6,6 @@ kanban-plugin: board
 
 ## A faire
 
-- [ ] Créé une fiche technique
 - [ ] Setup de l'environnement dev
 - [ ] Créé un repo sur Github
 - [ ] Tester l'app
@@ -14,12 +13,13 @@ kanban-plugin: board
 
 ## En cours
 
-- [ ] Commencer l'app
 - [ ] Crée l'interface
 
 
 ## Fini
 
+- [ ] Créé une fiche technique
+- [ ] Commencer l'app
 - [ ] Choisir le logiciel de codage
 - [ ] Choisir le language de codage
 
