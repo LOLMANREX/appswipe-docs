@@ -13,22 +13,23 @@ jobs:
       - uses: actions/checkout@v4
       - name: Generate sidebar
         run: |
-          python3 -c '
+          python3 - << 'EOF'
           import os, urllib.parse
           lines = ["* **Projet BAC**"]
           base = "Projet BAC"
           for f in ["Fiche technique.md", "Tâches.md"]:
-              if os.path.exists(os.path.join(base, f)):
-                  lines.append(f"  * [{f[:-3]}]({urllib.parse.quote(base + \"/\" + f)})")
-          journal = os.path.join(base, "Qu\x27est-ce que j\x27ai fait ?")
+              path = os.path.join(base, f)
+              if os.path.exists(path):
+                  lines.append(f"  * [{f[:-3]}]({urllib.parse.quote(base + '/' + f)})")
+          journal = os.path.join(base, "Qu'est-ce que j'ai fait ?")
           if os.path.isdir(journal):
-              lines.append("  * **Journal de bord (Qu\x27est-ce que j\x27ai fait ?)**")
+              lines.append("  * **Journal de bord (Qu'est-ce que j'ai fait ?)**")
               for f in sorted(os.listdir(journal)):
                   if f.endswith(".md"):
-                      lines.append(f"    * [{f[:-3]}]({urllib.parse.quote(journal + \"/\" + f)})")
+                      lines.append(f"    * [{f[:-3]}]({urllib.parse.quote(journal + '/' + f)})")
           with open("_sidebar.md", "w", encoding="utf-8") as out:
               out.write("\n".join(lines) + "\n")
-          '
+          EOF
       - name: Commit sidebar
         run: |
           git config user.name "github-actions[bot]"
